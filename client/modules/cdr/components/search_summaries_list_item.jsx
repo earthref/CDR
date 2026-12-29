@@ -141,7 +141,7 @@ class SearchSummariesListItem extends React.Component {
                 "ui spinner loading icon";
               Meteor.call(
                 "esGetContribution",
-                { index, id },
+                { index, id, privateKey: item.summary.contribution._private_key },
                 function (id, error, c) {
                   // console.log("esGetContribution", index, id, error, c);
                   if (!error && c) {
@@ -1260,7 +1260,7 @@ class SearchSummariesListItem extends React.Component {
       depthPlotsLoading: { ...this.state.depthPlotsLoading, [cid]: true },
     });
 
-    Meteor.call("esGetMeasurements", { index, cid }, (error, measurements) => {
+    Meteor.call("esGetMeasurements", { index, cid, privateKey: _.get(this.props, "item.summary.contribution._private_key") }, (error, measurements) => {
       const updatedLoading = new Set(this.state.loadingRequests || []);
       updatedLoading.delete(cid);
       if (error) {
@@ -2501,6 +2501,7 @@ class SearchSummariesListItem extends React.Component {
         {
           index,
           id: item.summary.contribution.id,
+          privateKey: item.summary.contribution._private_key,
           tables: ["cores", "sections", "measurements"],
         },
         (error, c) => {
