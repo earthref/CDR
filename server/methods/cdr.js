@@ -6,6 +6,7 @@ import moment from 'moment';
 import request from 'request';
 
 import {Collections, collectionDefinitions} from '/lib/collections';
+import { callInternal } from './auth';
 
 export default function () {
 
@@ -67,7 +68,7 @@ export default function () {
       console.log("cdrGetPrivateContribution", id, user, attempt);
 
       try {
-        return await Meteor.call("s3GetObject", { 
+        return await callInternal("s3GetObject", { 
           bucket: `cdr-private-contributions/${id}`,
           key: `cdr_contribution_${id}.txt`,
           encoding: 'utf-8'
@@ -83,7 +84,7 @@ export default function () {
       console.log("cdrGetPrivateContributionZip", id, user, attempt);
 
       try {
-        return await Meteor.call("s3GetObject", { 
+        return await callInternal("s3GetObject", { 
           bucket: `cdr-private-contributions/${id}`,
           key: `cdr_contribution_${id}.zip`
         });
@@ -98,7 +99,7 @@ export default function () {
       console.log("cdrGetPublicContributions", ids, fileName, user, attempt);
 
       try {
-        return await Meteor.call("s3GetObjectsZip", {
+        return await callInternal("s3GetObjectsZip", {
           fileName,
           objects: ids.map(id => { 
             return { 

@@ -44,7 +44,7 @@ export const composer = ({ item, es }, onData) => {
     return;
   }
   onData(null, { rows: undefined, loading: true });
-  Meteor.call("esGetMeasurements", { index, cid }, (error, measurements) => {
+  Meteor.call("esGetMeasurements", { index, cid, privateKey: _.get(item, "summary.contribution._private_key") }, (error, measurements) => {
     try {
       if (error) {
         console.error("SearchCorePlotsListItem", error);
